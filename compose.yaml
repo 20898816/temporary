@@ -1,0 +1,145 @@
+version: "3"
+services:
+  illuminate-admin:
+    container_name: illuminate-admin
+    build:
+      context: ./illuminate_admin
+      dockerfile: ./docker/Dockerfile
+    profiles:
+      - illuminate-base
+    ports:
+      - 8000:${ADMIN_PORT}
+    expose:
+      - ${ADMIN_PORT}
+    env_file: .env
+    depends_on:
+      - illuminate-art-db
+      # (optional, use in abscence of cdn) - dummy-img-cdn
+    networks:
+      - private-illuminate-net
+      # optional, if admin-tools publish to www - illuminate-net 
+      
+  illuminate-web:
+    container_name: illuminate-web
+    build:
+      context: ./illuminate_web
+      dockerfile: ./docker/Dockerfile
+      target: illuminate-web-prod
+    profiles:
+      - illuminate-base
+      - illuminate-saver
+    ports:
+      - 3000:${WEB_PORT}
+    expose:
+      - ${WEB_PORT}
+    env_file: .env
+    depends_on:
+      - illuminate-art-db
+      # (optional, use in abscence of cdn) - dummy-img-cdn
+    networks:
+      - illuminate-net
+      - private-illuminate-net
+
+  illuminate-art-db:
+    container_name: illuminate-art-db
+    build:
+      context: ./illuminate_art_db
+      dockerfile: ./Dockerfile
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_ADMIN_USERNAME}
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD}
+      WEB_USER: ${DB_WEB_USERNAME}
+      WEB_PASSWORD: ${DB_WEB_PASSWORD}
+    volumes:
+      - illuminate-pg:/var/lib/postgresql/data
+      - illuminate-pg-socket:/var/run/postgresql
+    ports:
+      - 5432:${DB_PORT}
+    expose:
+      - ${DB_PORT}
+    profiles:
+      - illuminate-base
+      - illuminate-saver
+      - illuminate-dev
+    networks:
+      - private-illuminate-net
+
+  dummy-img-cdn:
+    container_name: dummy-img-cdn
+    image: minimalcompact/thumbor:6.7.5
+    volumes:
+      - ${DEFAULT_IMG_HOST_VOLUME}:/data
+    ports: 
+      - 80:${DEFAULT_IMG_HOST_PORT}
+    expose:
+      - ${DEFAULT_IMG_HOST_PORT}
+    environment:
+      THUMBOR_NUM_PROCESSES: ${DEFAULT_IMG_HOST_PROCESSES}
+    profiles:
+      - no-cdn
+      - illuminate-dev
+    restart: unless-stopped
+    networks:
+      - illuminate-net
+      - private-illuminate-net
+
+  dev-illuminate-admin:
+    container_name: dev-illuminate-admin
+    build:
+      context: ./illuminate_admin
+      dockerfile: ./docker/Dockerfile
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./illuminate_admin:/var/www/html
+    profiles:
+      - illuminate-dev
+    ports:
+      - 8000:${ADMIN_PORT}
+    expose:
+      - ${ADMIN_PORT}
+    env_file: .env
+    depends_on:
+      - illuminate-art-db
+      - dummy-img-cdn
+    networks:
+      - illuminate-net
+      - private-illuminate-net
+      
+  dev-illuminate-web:
+    container_name: dev-illuminate-web
+    build:
+      context: ./illuminate_web
+      dockerfile: ./docker/Dockerfile
+      target: illuminate-web-dev
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./illuminate_web:/var/www/html
+    profiles:
+      - illuminate-dev
+    ports:
+      - 3000:${WEB_PORT}
+    expose:
+      - ${WEB_PORT}
+    env_file: .env
+    depends_on:
+      - illuminate-art-db
+      - dummy-img-cdn
+    networks:
+      - illuminate-net
+      - private-illuminate-net
+
+networks:
+  illuminate-net:
+    driver: bridge
+  private-illuminate-net:
+    driver: bridge
+    internal: true
+
+volumes:
+  illuminate-pg: ~
+  illuminate-pg-socket: ~
+  illuminate-multimedia-fs: ~
+  illuminate-cache-fs: ~
