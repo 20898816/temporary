@@ -5,6 +5,7 @@ services:
     build:
       context: ./illuminate_admin
       dockerfile: ./docker/Dockerfile
+      target: illuminate-admin-prod
     profiles:
       - illuminate-base
     ports:
@@ -89,6 +90,7 @@ services:
     build:
       context: ./illuminate_admin
       dockerfile: ./docker/Dockerfile
+      target: illuminate-admin-dev
     stdin_open: true
     tty: true
     volumes:

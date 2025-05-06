@@ -2,6 +2,11 @@
 
 devs install docker and do this:
 
+Generate unique APP_KEY
+``` bash
+sh ./key:generate
+```
+
 Start
 ``` bash
 docker-compose --profile illuminate-dev up -d
