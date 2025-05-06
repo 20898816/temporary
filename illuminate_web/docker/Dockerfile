@@ -4,7 +4,7 @@ WORKDIR /var/www/html
 
 COPY ./package*.json ./
 
-RUN npm ci
+RUN npm ci && ln -s /var/www/html/node_modules/next/dist/bin/next /usr/local/bin/next
 
 FROM illuminate-web AS illuminate-web-dev
 
