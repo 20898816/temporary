@@ -3,3 +3,5 @@ node_modules
 .multimedia_asset
 log
 logs
+__pycache__
+*.pyc
