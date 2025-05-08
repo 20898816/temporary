@@ -1,4 +1,10 @@
 import type { Config } from "tailwindcss";
+import plugin from 'tailwindcss/plugin';
+const { 
+  ColorfulScrollbar, AnimationDuration,
+  AnimationDelay, AnimationIteration,
+  heightScreens
+} = require('@marthvon/frontail/plugin');
 
 const config: Config = {
   content: [
@@ -8,12 +14,14 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-      },
+      screens: heightScreens,
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(ColorfulScrollbar), 
+    plugin(AnimationDuration),
+    plugin(AnimationDelay),
+    plugin(AnimationIteration),
+  ],
 };
 export default config;

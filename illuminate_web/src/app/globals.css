@@ -1,27 +1,13 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@config '../../tailwind.config.ts';
+@import '../../node_modules//@marthvon/frontail/theme/extraScreens.css';
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
+@import '../../node_modules//@marthvon/frontail/base/input.css';
+@import '../../node_modules//@marthvon/frontail/theme/keyframes.css';
+@import '../../node_modules//@marthvon/frontail/utilities/animate.css';
+@import '../../node_modules//@marthvon/frontail/utilities/scrollbar.css';
+@import '../../node_modules//@marthvon/frontail/utilities/3d.css';
+@import '../../node_modules//@marthvon/frontail/utilities/layouts.css';
+@import '../../node_modules//@marthvon/frontail/utilities/modal.css';
+@import '../../node_modules//@marthvon/frontail/utilities/text.css';
