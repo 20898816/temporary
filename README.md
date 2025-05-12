@@ -1,10 +1,12 @@
-# Description
+# <img src="./illuminate_web/src/components/svg/logo.svg" alt="illuminate logo" width="32" height="32" /> Project Illuminate
+![illuminate full logo](./illuminate_web/src/components/svg/logo_full.svg)
+## Description
 
 words...
 
 ---
 
-# Getting Started
+## Getting Started
 
 Make sure to follow the example in `.env.example` and create a `.env` file in the root directory
 
@@ -13,7 +15,7 @@ Then, Generate unique APP_KEY
 sh ./key:generate
 ```
 
-## For Developers
+### For Developers
 
 > Start Containers
 ``` bash
@@ -24,12 +26,12 @@ docker-compose --profile illuminate-dev up -d
 docker-compose --profile illuminate-dev down
 ```
 
-### --profile tags
+#### --profile tags
  - illuminate-base for production build
  - illuminate-saver run with minimal services to make the frontend work
  - additionally, no-cdn - when no cdn (turns on dummy-img-cdn as temporary file server)
 
-## In Production
+### In Production
 
 > Start Containers
 ``` bash
@@ -42,11 +44,11 @@ docker-compose --profile illuminate-base down
 
 ---
 
-# Contributor
+## Contributor
 
-| Name | Curtin ID |
-| -------------------------- | -------- |
-| Mamert Vonn Gil Santelices | **21156007**
+| Name | Curtin ID | Email | Phone Number |
+| -------------------------- | -------- | -------------------- | ---------- |
+| Mamert Vonn Gil Santelices | **21156007** | mamertvonn@gmail.com | 0434762482 |
 | Alexander Power |
 | Mouktada Salman |
 | Kaile Hong |
@@ -54,12 +56,12 @@ docker-compose --profile illuminate-base down
 | Liam Doherty |
 | Haylom Atsbha |
 
-# Stakeholders
+## Stakeholders
 
-## *Tl Robertson Library*
+### *Tl Robertson Library*
 - Jayne Cleave
 - Matthew Robinsons
 - Colin Sinclair
 
-## *John Curtin Gallery*
+### *John Curtin Gallery*
 -  the gurls

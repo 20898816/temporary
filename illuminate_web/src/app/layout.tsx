@@ -1,27 +1,13 @@
 "use client";
 
-import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
+import { 
+  effra_bold, effra_heavy_italic, proxima,
+  proxima_bold, proxima_thin
+} from "@/lib/client/fonts";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { scanDeviceType } from "@/lib/client/settings";
-
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
-
-//export const metadata: Metadata = {
-//  title: "Illuminate eGallery",
-//  description: "Provided by the joined effort of TL Robertson Library and John Curtin Gallery",
-//};
 
 export default function RootLayout({
   children, menubars
@@ -33,14 +19,17 @@ export default function RootLayout({
   useEffect(() => contentEl.current?.scrollTo(0, 0), [pathname]);
   useEffect(() => { scanDeviceType(); }, []);
   return (
-    <html lang="en">
-      <body className={`fixed h-full w-full max-w-[100vw] ${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <div className="fixed h-full w-full navbar">
-          <main id="content" ref={contentEl} className="nav_main scrollbar-thin bg-transparent">
+    <html lang="en" className={
+      `${effra_bold.variable} ${effra_heavy_italic.variable} ${proxima.variable}
+      ${proxima_bold.variable} ${proxima_thin.variable}`
+    }>
+      <body className="fixed h-full w-full max-w-[100vw] antialiased">
+        <div className="fixed h-full w-full with-navbar">
+          <main id="content" ref={contentEl} className="main-content scrollbar-thin bg-neutral-100">
             { children }
           </main>
+          { menubars }
         </div>
-        { menubars }
       </body>
     </html>
   );
