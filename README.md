@@ -1,4 +1,4 @@
-# <img src="./illuminate_web/src/components/svg/logo.svg" alt="illuminate logo" width="32" height="32" /> Project Illuminate
+# <img src="./illuminate_web/src/components/svg/logo.svg" alt="illuminate logo" width="32px" height="32px" /> Project Illuminate
 ![illuminate full logo](./illuminate_web/src/components/svg/logo_full.svg)
 ## Description
 
