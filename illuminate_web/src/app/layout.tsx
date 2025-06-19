@@ -23,7 +23,12 @@ export default function RootLayout({
       `${effra_bold.variable} ${effra_heavy_italic.variable} ${proxima.variable}
       ${proxima_bold.variable} ${proxima_thin.variable}`
     }>
-      <body className="fixed h-full w-full max-w-[100vw] antialiased">
+      <head>
+        <meta charSet="utf-8" />
+        <title>Illuminate eGallery</title>
+        <link rel="stylesheet" href="https://api.mazemap.com/js/v2.2.1/mazemap.min.css"/>
+      </head>
+      <body className="fixed h-full w-full antialiased">
         <div className="fixed h-full w-full with-navbar">
           <main id="content" ref={contentEl} className="main-content scrollbar-thin bg-neutral-100">
             { children }

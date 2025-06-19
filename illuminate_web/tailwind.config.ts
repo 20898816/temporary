@@ -12,6 +12,7 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./node_modules/@marthvon/frontail/**/*.{js,ts,jsx,tsx,mdx,css}",
+    "./node_modules/@marthvon/gibbing-headless-ui/dist/**/*.{js,ts,jsx,tsx,mdx,css}",
   ],
   theme: {
     extend: {

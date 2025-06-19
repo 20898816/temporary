@@ -12,6 +12,8 @@
 @import '../../node_modules/@marthvon/frontail/utilities/modal.css';
 @import '../../node_modules/@marthvon/frontail/utilities/text.css';
 
+@import '../../node_modules/@marthvon/frontail/components/index.css';
+
 @layer base {
   h1 {
     font-family: var(--custom-font-type, var(--font-effra-heavy-italic)), var(--font-proxima-bold), Helvetica, Arial, sans-serif;
@@ -38,4 +40,10 @@
 }
 @utility font-proxima-thin {
   --custom-font-type: var(--font-proxima-thin)
+}
+
+@layer components {
+  .hover-button {
+    @apply cursor-pointer rounded-md border-e-2 border-b-2 border-transparent active:border-curtin-gold hover:border-curtin-gold hover:shadow-2xl active:shadow-2xl transition-all;
+  }
 }

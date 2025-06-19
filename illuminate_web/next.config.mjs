@@ -14,6 +14,12 @@ const nextConfig = {
     });
     return config;
   },
+  transpilePackages: [
+    '@marthvon/frontail',
+    '@marthvon/gibbing-headless-ui',
+  ],
+  // on dev
+  images: { unoptimized: true },
 }
 
 export default nextConfig;

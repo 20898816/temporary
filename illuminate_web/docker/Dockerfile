@@ -8,7 +8,7 @@ RUN ln -s /var/www/html/node_modules/next/dist/bin/next /usr/local/bin/next
 
 FROM illuminate-web AS illuminate-web-dev
 
-ENTRYPOINT npm ci && npm run dev -- -H 0.0.0.0 -p ${WEB_PORT}
+ENTRYPOINT npm install && npm run dev -- -H 0.0.0.0 -p ${WEB_PORT}
 
 FROM illuminate-web AS illuminate-web-prod
 

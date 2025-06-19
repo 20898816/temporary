@@ -77,6 +77,7 @@ services:
       - ${DEFAULT_IMG_HOST_PORT}
     environment:
       THUMBOR_NUM_PROCESSES: ${DEFAULT_IMG_HOST_PROCESSES}
+      AUTO_WEBP: "True"
     profiles:
       - no-cdn
       - illuminate-dev
