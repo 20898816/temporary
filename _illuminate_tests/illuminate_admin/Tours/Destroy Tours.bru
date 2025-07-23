@@ -1,0 +1,15 @@
+meta {
+  name: Destroy Tours
+  type: http
+  seq: 3
+}
+
+delete {
+  url: localhost:8000/api/tours/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: 
+}

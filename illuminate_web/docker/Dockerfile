@@ -4,7 +4,7 @@ ARG WEB_PORT
 
 WORKDIR /var/www/html
 
-RUN ln -s /var/www/html/node_modules/next/dist/bin/next /usr/local/bin/next
+RUN ln -s ./node_modules/next/dist/bin/next /usr/local/bin/next
 
 FROM illuminate-web AS illuminate-web-dev
 

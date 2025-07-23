@@ -5,3 +5,4 @@ RUN apt update && apt upgrade -y \
    && apt clean && rm -rf /var/lib/apt/lists/*
 
 COPY init_public_user.sh /docker-entrypoint-initdb.d/
+COPY activate_ext.sh /docker-entrypoint-initdb.d/

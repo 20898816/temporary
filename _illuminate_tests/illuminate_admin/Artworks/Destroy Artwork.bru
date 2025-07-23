@@ -1,0 +1,15 @@
+meta {
+  name: Destroy Artwork
+  type: http
+  seq: 3
+}
+
+delete {
+  url: localhost:8000/api/artworks/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: 
+}

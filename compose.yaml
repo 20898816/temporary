@@ -18,8 +18,8 @@ services:
       # (optional, use in abscence of cdn) - dummy-img-cdn
     networks:
       - private-illuminate-net
-      # optional, if admin-tools publish to www - illuminate-net 
-      
+      # optional, if admin-tools publish to www - illuminate-net
+
   illuminate-web:
     container_name: illuminate-web
     build:
@@ -71,7 +71,7 @@ services:
     image: minimalcompact/thumbor:6.7.5
     volumes:
       - ${DEFAULT_IMG_HOST_VOLUME}:/data
-    ports: 
+    ports:
       - 80:${DEFAULT_IMG_HOST_PORT}
     expose:
       - ${DEFAULT_IMG_HOST_PORT}
@@ -100,8 +100,10 @@ services:
       - illuminate-dev
     ports:
       - 8000:${ADMIN_PORT}
+      - 5173:${ADMIN_VITE_PORT}
     expose:
       - ${ADMIN_PORT}
+      - ${ADMIN_VITE_PORT}
     env_file: .env
     depends_on:
       - illuminate-art-db
@@ -109,7 +111,7 @@ services:
     networks:
       - illuminate-net
       - private-illuminate-net
-      
+
   dev-illuminate-web:
     container_name: dev-illuminate-web
     build:

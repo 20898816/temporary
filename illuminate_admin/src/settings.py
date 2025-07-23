@@ -16,6 +16,7 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+DEBUG = os.environ.get('APP_DEBUG') == "true"
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
@@ -37,8 +38,10 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    # 'django.contrib.staticfiles',
-    'illuminate_api'
+    'django.contrib.staticfiles',
+    'corsheaders',
+    'rest_framework',
+    'admin_api'
 ]
 
 MIDDLEWARE = [
@@ -49,9 +52,12 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'src.urls'
+
+CORS_ORIGIN_WHITELIST = os.environ.get('ADMIN_CORS_ALLOW_ORIGIN').split(',')
 
 TEMPLATES = [
     {
@@ -116,11 +122,21 @@ USE_I18N = True
 
 USE_TZ = True
 
-
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
-# STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [ BASE_DIR / "static" ]
+#STATIC_ROOT = BASE_DIR / "staticfiles" 
+
+# Template files (HTML)
+
+TEMPLATES[0]['DIRS'] = [ BASE_DIR / "templates" ]
+
+# Media files (User Uploaded Media Files)
+
+MEDIA_URL = "/localcache/"
+MEDIA_ROOT = BASE_DIR / "localcache"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field

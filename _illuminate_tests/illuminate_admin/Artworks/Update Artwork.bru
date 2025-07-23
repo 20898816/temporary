@@ -1,0 +1,15 @@
+meta {
+  name: Update Artwork
+  type: http
+  seq: 2
+}
+
+patch {
+  url: localhost:8000/api/artworks/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: 
+}

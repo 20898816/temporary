@@ -15,8 +15,20 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import re_path, path
+#from django.views.generic import TemplateView
+from django.shortcuts import render
+from django.views.static import serve
+from django.conf import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    re_path(
+        r"^(?!admin/|api/|_next/|localcache/|favicon\.ico/?$).*$", 
+        lambda req: render("index.html", { "debug": settings.DEBUG, "vite_port": 5173 })
+    ),
+    re_path(
+        r'^([^/.]+\.[^.]?(?:png|webp|ico|jpg|jpeg|gif|svg|mp3|wav|ogg|mp4|webm|avif))$',
+        serve, {'document_root': settings.STATICFILES_DIRS[0]},
+    ),
 ]
