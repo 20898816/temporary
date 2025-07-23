@@ -6,8 +6,8 @@ import GridView from "@marthvon/gibbing-headless-ui/grid_view";
 import Image from "next/image";
 import Panel from "@marthvon/gibbing-headless-ui/panel";
 import { CardPreset, PanelPreset } from "@marthvon/gibbing-headless-ui/presets.client";
-import dynamic from "next/dynamic";
-import { Dispatch, SetStateAction, Suspense, useEffect, useState } from "react";
+//import dynamic from "next/dynamic";
+import { Suspense, useEffect, useState } from "react";
 
 
 // Ideally, strip ssr from imports, but currently not working
@@ -18,7 +18,7 @@ import { Dispatch, SetStateAction, Suspense, useEffect, useState } from "react";
 
 import MazeMapConsumer from "@marthvon/mazehub/map_consumer";
 import MazeMapApi from "@marthvon/mazehub/mazemap_api";
-import TestProvider from "@/components/__mazemap_test_provider";
+//import TestProvider from "@/components/__mazemap_test_provider";
 import GpsNavigation from "@marthvon/mazehub/gps_navigation";
 
 import MarkerProviderFactory from "@marthvon/mazehub/marker_provider";
@@ -104,12 +104,12 @@ export default function NavigatePage() {
         <MazeMapApi>
           <MarkerProvider markers={markers}>
             <GpsNavigation zLevel={1}>
-              <TestProvider>
+              {/* <TestProvider> */}
                 <MazeMapConsumer campuses={296} center={{ lng: 115.895, lat: -32.006 }} highlighter={{
                   showOutline:true, showFill:true,
                   outlineColor:"MazeBlue", fillColor:"MazeBlue"
                 }} />
-              </TestProvider>
+              {/* </TestProvider> */}
             </GpsNavigation>
           </MarkerProvider>
         </MazeMapApi>

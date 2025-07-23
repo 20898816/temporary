@@ -24,8 +24,9 @@ FROM illuminate-admin AS illuminate-admin-dev
 
 ENTRYPOINT python3 manage.py wait_for_db && \
   python3 manage.py flush --no-input && python3 manage.py migrate && \
-    python3 manage.py runserver 0.0.0.0:${ADMIN_PORT} & cd admin_frontend && \
-    npm run dev
+    python3 manage.py runserver 0.0.0.0:${ADMIN_PORT}
+    #& cd admin_frontend && \
+    #npm run dev
 
 FROM illuminate-admin AS illuminate-admin-prod
 
