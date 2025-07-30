@@ -23,7 +23,7 @@ class Command(BaseCommand):
    def add_arguments(self, parser):
       parser.add_argument(
          "retrys", default=None, type=int, nargs='?',
-         help="Defaults to 30 tries. Takes in a interger parameter for the number of times to retry."
+         help="Defaults to 30 tries. Takes in a integer parameter for the number of times to retry."
       )
       parser.add_argument(
          "delays", default=None, type=float, nargs='?',
@@ -31,7 +31,7 @@ class Command(BaseCommand):
       )
       parser.add_argument(
          "-r", "--retry", default=30, type=int,
-         help="Defaults to 30 tries. Takes in a interger parameter for the number of times to retry."
+         help="Defaults to 30 tries. Takes in a integer parameter for the number of times to retry."
       )
       parser.add_argument(
          "-d", "--delay", default=10, type=float,
