@@ -51,7 +51,7 @@ docker-compose --profile illuminate-base down
 | Mamert Vonn Gil Santelices | **21156007** | mamertvonn@gmail.com | 0434762482 |
 | Alexander Power |
 | Mouktada Salman |
-| Kaile Hong |
+| Kaile Hong | **20765224** | k.mitsu.1203@gmail.com | 0452330852 |
 | Taj Lamont |
 | Liam Doherty |
 | Haylom Atsbha |
